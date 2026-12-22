@@ -1,24 +1,19 @@
-"""3 a.m., lights out, and one very optimistic mosquito.
+"""The mosquito that found you at 3 a.m., in one line."""
 
-Short entry, short program: print the line, save the line, done.
-"""
+from os import getenv, path
 
-import os
 
 ENTRY = "You turned off the lights, so I assumed the buffet was finally open."
 
 
-def main():
-    # Print first; the optional file copy follows after.
+def main() -> None:
+    # Console output comes first, then the optional scoring file.
     print(ENTRY)
-
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir is None:
+    out = getenv("MAKEFUN_OUTPUT_DIR")
+    if not out:
         return
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-        f.write("\n")
+    with open(path.join(out, "entry.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"{ENTRY}\n")
 
 
 if __name__ == "__main__":
